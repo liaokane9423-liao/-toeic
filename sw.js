@@ -1,6 +1,6 @@
 /* 把整個 App 存在手機裡：打開時直接用存好的，不等網路。
    改了任何檔案都要換 VERSION，手機下次打開會在背景抓新版，再下一次打開就是新的。 */
-const VERSION = '2026-12-26';
+const VERSION = '2026-12-26b';
 const CACHE = 'toeic-' + VERSION;
 const FILES = ['./', 'app.js', 'data.js', 'manifest.webmanifest', 'fonts/manrope.woff2', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 

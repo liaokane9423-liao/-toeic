@@ -7,7 +7,7 @@ const toastEl = document.getElementById('toast');
 const KEY = 'toeic-app-v1';
 const LET = 'ABCD';
 const IV = [0, 1, 2, 4, 7, 15, 30, 60]; // 單字複習間隔（天）
-const VER = '2026-12-26'; // 改版時跟 sw.js 的 VERSION 一起換
+const VER = '2026-12-26b'; // 改版時跟 sw.js 的 VERSION 一起換
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');
 const ymd = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -293,7 +293,7 @@ function vHome() {
   const goalS = S.set.target, gpos = Math.min(100, goalS / 990 * 100);
   const wordsDone = (d.w > 0 && due === 0 && nl === 0);
   return `<div class="hero">
-  <div class="hrow"><div><small>距離多益考試</small>${dl == null ? '<a class="pill" href="#me" style="margin-top:10px">設定考試日期</a>' : `<div class="big">${dl >= 0 ? dl : 0}<span style="font-size:22px;font-weight:700"> 天</span></div><small class="num">${esc(S.set.exam.replace(/-/g, '/'))}</small>`}</div>
+  <div class="hrow"><div><small>距離多益考試</small>${dl == null ? '<div style="margin-top:8px"><a class="pill" href="#me">設定考試日期</a></div>' : `<div class="big">${dl >= 0 ? dl : 0}<span style="font-size:22px;font-weight:700"> 天</span></div><small class="num">${esc(S.set.exam.replace(/-/g, '/'))}</small>`}</div>
   <div class="pill">連續 ${streak()} 天</div></div>
   <div class="gauge"><div class="hrow"><b>預估分數</b><span class="num" style="font-size:28px;font-weight:800">${tot != null ? tot : '—'}${goalS ? `<span style="font-size:15px;font-weight:500"> / 目標 ${goalS}</span>` : ''}</span></div>
   <div class="gbar"><i style="width:${tot != null ? Math.min(100, tot / 990 * 100) : 0}%"></i>${goalS ? `<b style="left:${gpos}%"></b>` : ''}</div>
